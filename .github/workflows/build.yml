@@ -1,14 +1,14 @@
 name: build
 on: [push, workflow_dispatch]
 jobs:
- build:
-  runs-on: macos-15
-  steps:
-   - uses: actions/checkout@v4
-   - run: |
-      mkdir -p Payload/ToonflowTest.app
-      xcrun -sdk iphoneos swiftc -target arm64-apple-ios15.0 App/main.swift -o Payload/ToonflowTest.app/ToonflowTest
-      cp App/Info.plist Payload/ToonflowTest.app/
-      zip -r Manju-v0.2.ipa Payload
-   - uses: actions/upload-artifact@v4
-    with: {name: Manju-v0.2, path: Manju-v0.2.ipa}
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p Payload/ToonflowTest.app
+          xcrun -sdk iphoneos swiftc -target arm64-apple-ios15.0 App/main.swift -o Payload/ToonflowTest.app/ToonflowTest
+          cp App/Info.plist Payload/ToonflowTest.app/
+          zip -r Manju-v0.2.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: {name: Manju-v0.2, path: Manju-v0.2.ipa}
