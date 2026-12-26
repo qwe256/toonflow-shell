@@ -9,6 +9,6 @@ jobs:
       mkdir -p Payload/ToonflowTest.app
       xcrun -sdk iphoneos swiftc -target arm64-apple-ios15.0 App/main.swift -o Payload/ToonflowTest.app/ToonflowTest
       cp App/Info.plist Payload/ToonflowTest.app/
-      zip -r ToonflowTest-unsigned.ipa Payload
+      zip -r Manju-v0.2.ipa Payload
    - uses: actions/upload-artifact@v4
-     with: {name: ipa, path: ToonflowTest-unsigned.ipa}
+    with: {name: Manju-v0.2, path: Manju-v0.2.ipa}
