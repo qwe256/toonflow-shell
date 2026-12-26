@@ -1,7 +1,7 @@
 import UIKit
 import WebKit
 class VC: UIViewController {
- let wv = WKWebView()
+ let wv = WKWebView(frame:.zero, configuration:{let c=WKWebViewConfiguration(); c.websiteDataStore = .nonPersistent(); return c}())
  override func viewDidLoad(){ super.viewDidLoad(); view.addSubview(wv); wv.frame=view.bounds; wv.autoresizingMask=[.flexibleWidth,.flexibleHeight]
   let b=UIButton(type:.system); b.setTitle("设置",for:.normal); b.frame=CGRect(x:view.bounds.width-70,y:50,width:60,height:36); b.autoresizingMask=[.flexibleLeftMargin]; b.backgroundColor=UIColor.black.withAlphaComponent(0.5); b.setTitleColor(.white,for:.normal); b.layer.cornerRadius=8; b.addTarget(self,action:#selector(setURL),for:.touchUpInside); view.addSubview(b)
   load() }
